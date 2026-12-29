@@ -1,5 +1,5 @@
 /* Guarda o guia inteiro no celular na primeira visita. Depois funciona sem internet. */
-const V='guia-up19-5059a45b66';
+const V='guia-up19-97076243be';
 const ARQ=['./','./index.html','./manifest.json','./icon.svg','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('guia-up19-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
