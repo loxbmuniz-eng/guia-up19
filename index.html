@@ -517,7 +517,7 @@ function desenha(o){           // o: w,h,cx,cy,e(px por metro),places,baked,rota
   // palcos: primeiro cada um tenta o lugar colado nele; quem não conseguiu vai para o espaço livre mais perto, com fio
   const pal=(o.places||[]).filter(p=>p.cat==='stage'&&VI[p.id]&&!comNome[p.id]).sort((a,b)=>Rl[a.id][0]-Rl[b.id][0]);
   pal.forEach(p=>{if(poe(Rl[p.id],p.name,15.5,COR.claro,1,0,1))comNome[p.id]=1});
-  pal.forEach(p=>{if(!comNome[p.id]){comNome[p.id]=1;if(ALCP>=0)poe(Rl[p.id],p.name,15.5,COR.claro,1,ALCP,2,1)}});
+  pal.forEach(p=>{if(!comNome[p.id]){comNome[p.id]=1;if(ALCP>=0)poe(Rl[p.id],p.name,15.5,COR.claro,1,ALCP,2,0)}});
   (o.rot||[]).forEach(id=>{if(o.baked[id]&&VI[id]&&!comNome[id]&&(poe(Rl[id],nome(id),F(fs-1),COR.claro,0,0,1)||poe(Rl[id],nome(id),F(fs-1),COR.claro,0,90,1)))comNome[id]=1});
   (o.pontes||[]).forEach(id=>{const s=C.PS.find(q=>q.id===id);if(!s)return;const m=s.pts[Math.floor(s.pts.length/2)];if(vis(m))poe([X(m)-9,Y(m)-9,X(m)+9,Y(m)+9],s.name,F(fs),'#F3D9A8',0,0,1)});
   const area=(k,t,cor,f)=>{const poli=k==='mar'?mar:Z[k],[W,H,ls]=mede(t,f);let b=null;for(let j=1;j<14;j++)for(let i=1;i<12;i++){const x=w*i/12,y=h*j/14,bx=[x-W/2,y-H/2,x+W/2,y+H/2,1];if(bx[0]<4||bx[2]>w-4||!livre([bx[0]-8,bx[1]-10,bx[2]+8,bx[3]+10]))continue;if(![[bx[0],bx[1]],[bx[2],bx[1]],[bx[0],bx[3]],[bx[2],bx[3]]].every(q=>C.inside(poli,inv(q[0],q[1]))))continue;const d=k==='mar'?Math.abs(y-(ym+h)/2)+Math.abs(x-w/2)*.3:Math.abs(y-h/2)+Math.abs(x-w/2)*.3;if(!b||d<b.d)b={d,bx}}if(b){caixas.push(b.bx);placa(b.bx,ls,f,cor,0)}};
@@ -1542,7 +1542,7 @@ acts:[
 {"e":"tela-paralella","n":"CINE MOVIMENTO ESTOPADO","h":"Fernando Baggi","i":11280,"p":"poi64"}
 ],
 nomes:["NEOCLASSIC","Swarup","GABRIEL BRASIL","Doozie","Kitty","SHOPLIFT (V.O.R.)","Vintage Culture","Ketrin","EVAPORA","BELISA","Natascha","BAURETZ","Alok","DUVYX","Néktar","DJ GABÃO","Antara","B4BI","Volkoder","FUTURE FREQUENCY","LORO VUDU","Dannmage","Victor Ruiz","ÄTZØK","Tinker","GUILAS","Departamento","Dani Gehlen","XAMÃ","SANTOSHA","Illusionize","Deshi","DJ MAMACITA","Tanka","DJ Glen","Nana Torres","BRAINKISS","E.D.E.R","Makolly","JOÃO NOGUEIRA","THIAGO HADDAD","DZP","TIGAS","NECO","DANG3R","HIGHER1","Zora","SEVAK RAVI","SOMETHING ELSE","BHASKAR","Deep Kontakt","NEGANA","BOOO","THE FELLAS","Max Grillo","SAVANA MÍSTICA","Logica","GEÓRGIA","JUNKA","ANTIBS","T CARDOSO","Zahar","Charlotte de Witte","MARINA PERALTA","COPINI","Miss Jade","RE-SURGE","TONACO","MATO SECO","Age of Acid","VICTOR LOU","Blazy","Floww","MAREDI GORUTI","GMS","KAMILO SANCLEMENTE","WICKED DIGITAL","MAD PROFESSOR","ARAM","Avalon","ZAC","MICRODOSE","Ajja","FREELION LIVE","KHALINE","DJ BELA","MARAMBA","Burn in Noise","DJ KIMO","RANGER TRUCCO","K FREQ","LETRICIA LIVE","Avan7","MANO SANTANA","MAIKO","EDDIE BITAR","FRED DRUMMOND (SOUND HEALING)","GREGGIO","OZMAR","Akantha","SEREIA SAMPLEADA","MARCELLO PAULISTA","Amonic","AT WORK","OTA BLIND","CAIO FOGLIENI","Mac is Back","Ekanta","Fernanda Pistelli","CORUBAMBA","PEROTE","Ohm","Ortiz","TECNOPLANTA","ZIUL OIRAM","BE","Adalamoon","Mel Rose","Equalized","VUCSETICS","FEL C","V.FALABELLA","Boop","D'PSY","ETTA","Phaxe","Wavesource","KIRÁ","X-SOUND","ADNAN SHARIF","Lou-K","KATTHARZIS","NO ONE KNOWS","DJ MARKY","ROÇA NOVA","Wanted","Labirinto","Macedo","KAMBOO","UNFAZED","Querox","NAÇÃO ZUMBI","CLARA","EMANUEL SATIE","Inside Mind","ISH K","PRIMEIRA PEDRA / DOENTES DO AMOR","BOWSER","PRIMITIVE","FACUNDO MOHRR","Nevermind","Perception","FURMIGADUB","1200MICS BY RIKTAM (DJ SET)","Konebu","SOTAKIS DU BRA$IL GERSON THE VERAS FEAT. MARI DVERAS / LUMI","I460","RATIER","Dhatri","ERIC TERENA & GEAN RAMOS PANKARARU: SANGUE LATINO LIVE!","Magic Kid","Krapul","MAPÙ","NONCITIZENS","Kimo","Alien Egipsyo","Garnet","INGREDIENTS + ZEZA (KUIR)","DRE GUAZZELLI","METHOD","Sharkodelic","PEDRO BOB IN DUB","JULA","Nei Massoriol","MagnOn","MYTEK","NAHRAUJO","TARIQ","FNX","SPACE ALCHEMIST","BEATFLAVOR","LOW DISCO","Dharma Ohm","THALLES DJ","QAWAQ","DJ SCHASKO","PHELIPE CARVALHO","Sighter","GOOFRIDER","PATRICKTOR4","BREAKING BEATTZ","Auravortex","INDIGO","GIU","Dust Pilots","MANDINGA","Sequence","LETÍCIA FIALHO","MOJJO","Becker","NYKTOS","Vegas Retro","MARIANA VOLKER","KARAPANÃ","SONE.","GABE","Altruism","Critical Choice","ALAN BERNARDES","ERE","Spectra Sonics","CUROL","Basscannon","GROOVI","DJOHM","Jumpstreet","Carbon C","PURA BOHEMIA","GABA KAMER","IGBOOGÃ","Shove","Abstract Machine","Wrecked Machines","Mack","Paula Vilarino","Yara","INDIGO X-TUDO","Mad Tribe","D-NOX","Umber Vamber","LUNAUMBRA","Kamikaze","X-FORMER IN DUB","PHAGOS SONUS","Piero","LUCAZ FERRAZ","ANDRÉ MORET","Gahara","Kenshiro","MURILO GANESH","ED LOPES","SAMED","Yamato","YUMI PROJECT","NOCTUSENSE","ATAN PETILLO","FABIO KUICK","SPACE TRIP","MPOZZETTI","DJ Bosse","SECULAR BONZO","ANCESTRALL","Luna","RAJNA LEELA","CAPITAL MONKEY","TENEBRA","KOJOK","Special M","MABUI","Cronocops","GREEN WAVES","NIHANNA","Soul Shine","Porat","VORG","LYRAN","Schrittmacher","TREEBOGA LIVE","Timmi Sun","FADA","Freedom Fighters","MALLKI","Vegas","Maquele","PSILOSAMPLES","ALCHEMYSTERY","KHAINZ","HAGAP","ONE SENSE","JAKANATURA","Diza","GAEL","Electric Universe","Alex Alipe","UMBER SONUS","MILLERO","Dickster","Minimal Criminal","SALLUN","MITA GAMI","AQUARIUS ORB","Kadum","KADABRA LIVE","Mad Maxx","ANNA","Tijah","YUBABA","FRACTAL CALANGOS","Djantrix","Ne Yam","ALUCINE","SYNESTHEZK","SURPRISE B2B","JANCZUR","ALÊ FONSECA + ROBERTO “GRANDE” LIVE SESSION","HEINRICH HAUSER","Front Level","RAFA","RAISSA RAFAELLI","Vermont","MAPU HUNI KUIN","FM.GO","Sonic Soul","DJ LIA MACEDO","ANTONY","Pandora","TRAXON","Rowdy","AQUA BIENTA - ASAS DE PRATIGI","SONNERO","Partymonster","MARRUA","Kabbalah","MARCELINHO","SANIO","RED LION","ACID TRICKS","ZARREF","BIA FERREIRA","DOT","Sonic Massala","Clitorock","MC MARECHAL CONVIDA","MAHU XARA","EVOKINGS","Waio","THATY","Felipe Bino","SINTONIA 25 ANOS: KL JAY, DJ KALFANI, WILL, AJAMU","ANA JONES","Kobot","YARA RETRO","T-Blue","BRY ORTEGA","Northen Lights","ACID TEST DUMMY","Lovetronics","ACID ASIAN","Claudinho Brasil","ACHILLESEHNE","COMMANDER","VHOOR CONVIDA MAC JÚLIA","GR-87","COSMIC SPECIES","YDNE","Axiuz","MARGINAL INFLUENCER","FLN","Skill","CATAN COTIE","MULTIDIMENSIONAL","Txu","AURAL SOUNDSCAPES","LUCAS DA MATTA","ALIENIGMA","REPLE & LUCIAN F APRESENTAM NOBRA CORATO","Synthatic","ORGAPULSE","RUKAT","LOGIC UFO","DJ RAÍZ","INTERIOR LIGHT","GAI4","Groundbass","LIBRE ANA","FRACTAL DOG","BRUNO AFTERALL","Emok","PAULA","JOHN WOODS","GUS CARAM","BABY","SHELL","Morten Granau","AFTERCLAPP","PEDRA BRANCA","AWERY","ZARO","Sphera","KANINAN","SOLARCE BROTHERS","Thatha","RE-OGÃ","HEYDOC!","LAMBADA DA SERPENTE","MECA","Kadu","DYARUNAYA","Indira Paganotto","DJ LUANDA","VIOT","Stringhetta","ZANELLA","DJ NIRSO","Jhou","AHMED SPINS","RABANA H.","Roch","INDUST","MAZ","PONKAN & CACAL","Azura","SOPHIA CARRACINI","LÊPARMÊ","DEER JADE","Punk Rocket","ACIDAR","ORA","BABA","ASHIBAH","KAHMEYA","Weberly","QUANTIC TRINITY FEAT. DJ NEW NAY","JUAN HANSEN","Ian","HAZE","MISTA SAVONA & GAEL","Mental Control","SARAH B","Digital Culture","MYHA","ILLANES","Limbu","NATT NAVILLE","Marian Flow","ATTENA","WISKA","Soul Alignment","DIEGO ARAWAKS","MAVIE","CLEITON RASTA","CLARI ANN","DONAES","Simone Sun","BANDA FRACTAL","ALINE ROCHA","Psykinetic","PIRILAMPO","OLIVIER WEITER","BOYZINHO","Azys","MISS MELERA","DIGOA"].map(n=>({ref:{nome:n},al:[n]}))};
-const VERSAO="29/12/2026 às 2h25";
+const VERSAO="29/12/2026 às 3h50";
 /* Telas do guia */
 (function(){
 const ORIG='<!DOCTYPE html>\n'+document.documentElement.outerHTML;   // cópia limpa do próprio arquivo, para poder mandar adiante
@@ -1600,14 +1600,14 @@ function optsRota(w,h){
     pontes:E.r.legs.filter(l=>l.ps!=null).map(l=>C.PS[l.ps].id),rot:[...new Set(E.ps.flatMap(s=>s.marcos.map(m=>m.id)))],
     alt:'Mapa em escala do caminho, de '+nome(E.de)+' até '+lug(E.alvo).name+'. O passo a passo em texto está logo depois.'});return o}
 function mapaRota(){const w=larg(),L=Mapa.limites(E.r.pts.concat([E.r.F.p,E.r.T.p]),110),h=Math.round(Math.max(w*.8,Math.min(w*1.15,520,w*(L[3]-L[1]+190)/(L[2]-L[0]+150))));return Mapa.desenha(optsRota(w,h))}
-let G=null;
+let G=null;const ALCT=80;   // no festival todo, nome de palco pode ficar a até 80 pixels do desenho dele, ligado por fio
 function mapaGrande(tipo){
   const el=document.createElement('div');el.className='grande';el.setAttribute('role','dialog');el.setAttribute('aria-label','Mapa grande');
   el.innerHTML='<div class="mp"></div><div class="bs"><button class="bt" data-g="mais">Aproximar</button><button class="bt" data-g="menos">Afastar</button><button class="bt" data-g="rota">'+(E.r?'Ver o caminho':'Voltar ao início')+'</button><button class="bt" data-g="tudo">Ver o festival todo</button><button class="bt p" data-g="fecha">Fechar mapa</button></div>';
-  document.body.appendChild(el);document.body.style.overflow='hidden';const mp=$('.mp',el);
+  document.body.appendChild(el);document.body.style.overflow='hidden';medeBarra();const mp=$('.mp',el);
   const W=()=>mp.clientWidth,H=()=>mp.clientHeight;
-  const todo=()=>Object.assign({w:W(),h:H(),places:LUG,baked:POS,outros:true,rota:E.r?E.r.pts:null,semTrava:true,alt:'Mapa do festival todo'},Mapa.enquadra(LUG.filter(p=>POS[p.id]).map(p=>C.xy(POS[p.id])),W(),H(),{px:16,py:40}));
-  const daRota=()=>E.r?Object.assign(optsRota(W(),H()),{outros:true}):todo();
+  const todo=()=>{const r=E.r?optsRota(W(),H()):null,z=r&&!(E.r.m>=5);return Object.assign({w:W(),h:H(),places:LUG,baked:POS,outros:true,rota:r&&!z?r.rota:null,semTrava:true,alcPalco:ALCT,alt:'Mapa do festival todo'},r?(z?{pPara:r.pPara,nPara:r.nPara,idPara:r.idPara}:{pDe:r.pDe,pPara:r.pPara,nDe:r.nDe,nPara:r.nPara,idDe:r.idDe,idPara:r.idPara,gps:r.gps}):{},Mapa.enquadra(LUG.filter(p=>POS[p.id]).map(p=>C.xy(POS[p.id])),W(),H(),{px:16,py:40}))};
+  const daRota=()=>E.r&&E.r.m>=5?Object.assign(optsRota(W(),H()),{outros:true}):todo();
   G={o:tipo==='rota'?daRota():todo()};
   const red=()=>{G.o.w=W();G.o.h=H();G.o.todosNomes=G.o.e>=.75;mp.innerHTML=Mapa.desenha(G.o)};red();
   const zoom=(k,x,y)=>{const o=G.o,e=Math.max(.2,Math.min(6,o.e*k));if(x!=null){const px=(x-o.w/2)/o.e+o.cx,py=(o.h/2-y)/o.e+o.cy;o.cx=px-(x-o.w/2)/e;o.cy=py-(o.h/2-y)/e}o.e=e;red()};
@@ -1616,10 +1616,10 @@ function mapaGrande(tipo){
   mp.addEventListener('pointermove',ev=>{const a=P.get(ev.pointerId);if(!a)return;const b=[ev.clientX,ev.clientY];P.set(ev.pointerId,b);
     if(P.size===1){G.o.cx-=(b[0]-a[0])/G.o.e;G.o.cy+=(b[1]-a[1])/G.o.e;red()}else if(P.size===2){const v=[...P.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(d0>0&&d>0){zoom(d/d0,(v[0][0]+v[1][0])/2,(v[0][1]+v[1][1])/2);d0=d}}});
   const sai=ev=>{P.delete(ev.pointerId)};['pointerup','pointercancel'].forEach(t=>mp.addEventListener(t,sai));
-  const rs=()=>red();addEventListener('resize',rs);
+  const rs=()=>red();addEventListener('resize',rs);let ro=null,lw=W(),lh=H();if(window.ResizeObserver){ro=new ResizeObserver(()=>{const a=W(),b=H();if(G&&a&&b&&(a!==lw||b!==lh)){lw=a;lh=b;red()}});ro.observe(mp)}
   el.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;
     if(g==='mais')zoom(1.5);if(g==='menos')zoom(1/1.5);if(g==='rota'){G.o=daRota();red()}if(g==='tudo'){G.o=todo();red()}
-    if(g==='fecha'){removeEventListener('resize',rs);el.remove();document.body.style.overflow='';G=null}});
+    if(g==='fecha'){removeEventListener('resize',rs);if(ro)ro.disconnect();el.remove();document.body.style.overflow='';G=null;medeBarra()}});
   $('[data-g=fecha]',el).focus({preventScroll:true})}
 
 /* ---------- aba Caminho ---------- */
@@ -1794,7 +1794,7 @@ let gpsPend=null;
 function pegaGPS(ok,erro){erro=erro||semGPS;if(!seguro)return erro(MSGARQ);const G=navigator.geolocation;if(!G)return erro('este navegador não tem GPS. Escolha onde você está na lista.');
   if(gpsPend)gpsPend();                       // um pedido novo cancela o anterior
   let melhor=null,fim=false,t0=null,t1=null,t2=null,w=null,prim=0;
-  const para=()=>{fim=true;if(gpsPend===para)gpsPend=null;try{G.clearWatch(w)}catch(e){}clearTimeout(t0);clearTimeout(t1);clearTimeout(t2)};
+  let wk=null;const acende=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(x=>{if(fim)x.release();else{if(wk&&wk!==x){try{wk.release()}catch(e){}}wk=x}}).catch(()=>{})}catch(e){}},volta=()=>{if(!document.hidden&&!fim)acende()};acende();document.addEventListener('visibilitychange',volta);const para=()=>{fim=true;document.removeEventListener('visibilitychange',volta);if(wk){try{wk.release()}catch(e){}wk=null}if(gpsPend===para)gpsPend=null;try{G.clearWatch(w)}catch(e){}clearTimeout(t0);clearTimeout(t1);clearTimeout(t2)};
   const NADA='o GPS não achou você ainda. Fique a céu aberto, espere um pouco e tente de novo, ou escolha na lista.';
   const acaba=()=>{if(fim)return;para();if(!melhor)return erro(NADA);
     if(melhor.acc>150)return erro('o GPS ainda está impreciso, com erro de uns '+C.mtxt(melhor.acc)+'. Fique a céu aberto e tente de novo, ou escolha na lista.');
@@ -1844,9 +1844,9 @@ function bus(){const e=$('#bus');if(!e)return;const n=Date.now();if(n-busF<70){c
 const medeBarra=()=>{const r=document.documentElement.style,b=$('#barra'),p=$('#pe');if(b)r.setProperty('--bh',b.offsetHeight+'px');if(p)r.setProperty('--ph',p.offsetHeight+'px')};
 let destr=false;
 function destrava(){        // primeiro toque: é quando o iPhone deixa pedir a bússola e soltar a voz
-  if(busEst===''&&!busPed)bussola();if(destr)return;destr=true;
+  if(busEst===''&&!busPed)bussola();if(destr)return;destr=!(arguments[0]&&arguments[0].type==='touchend');
   try{if('speechSynthesis' in window&&!speechSynthesis.speaking&&!speechSynthesis.pending){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='pt-BR';speechSynthesis.speak(u)}}catch(e){}}
-function andar(){if(gpsPend)gpsPend();
+function andar(){if(gpsPend&&!$('.cheia'))gpsPend();
   if(!seguro){E.msg='';const e=$('ol.ps');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});fala(E.ps[E.feito]?E.ps[E.feito].t:'',false);return}
   E.aqui=null;
   bussola();E.longe=null;E.busc=false;E.vivo={st:{},m:null,s:'ok',esp:true};fala('Vamos para '+lug(E.alvo).name+'. '+(E.ps[0]?E.ps[0].t:''));tudo();irResultado();
@@ -1857,7 +1857,7 @@ function andar(){if(gpsPend)gpsPend();
     e=>{if(e.code===1){paraVivo();return semGPS('o celular não deixou usar a localização. Dá para seguir marcando cada passo feito.')}
       if(!E.vivo)return;E.vivo.sem=true;const x=$('#vivo');if(x){x.innerHTML=htmlVivo();seta()}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000})}
 function passoVivo(q){
-  const v=E.vivo;if(!v)return;const d=longe(q);if(d>400||(d>LIMF&&q.acc<=50))return foraIni(q);
+  const v=E.vivo;if(!v)return;const d=longe(q);if(d>400&&q.acc>150)return;if(d>400||(d>LIMF&&q.acc<=50))return foraIni(q);
   const x=C.anda(v.st,q,q.acc,E.alvo);if(!x)return;const antes=v.s,pant=v.p&&v.p.t;v.esp=false;v.sem=false;v.pos=q;v.m=x.m;v.s=x.s;E.de=q;E.r=x.r;E.ps=C.passos(x.r,null,lug(E.alvo).name);v.p=E.ps[0];
   if(x.s==='chegou'&&E.fim==='rot'&&E.via)return foraIni(q,'Você chegou na '+lug(E.alvo).name+'. Daqui para fora eu sigo com você até a rotatória. ');
   if(x.s==='chegou'){if(antes!=='chegou'){fala('Você chegou. '+lug(E.alvo).name+'.');const a=E.alvo;paraVivo(true);E.de=a;E.vivo=null;E.chegou=a;E.ps=[];E.r=C.rota(a,a);tudo();$('#barra').className='ok';$('#bart').innerHTML=`<div class="tp">Chegou</div><div class="ds">${esc(lug(a).name)}</div>`;bus()}return}
@@ -1866,12 +1866,12 @@ function passoVivo(q){
   else if(Date.now()-ultFala>120000)fala('Faltam '+C.mintxt(x.m)+', '+C.mtxt(x.m)+'.');
   barra();const tp=$('#tp');if(tp)tp.innerHTML=tempoHtml();const e=$('#vivo');if(e){e.innerHTML=htmlVivo();seta()}const m=$('#mp');if(m)m.innerHTML=mapaRota();const o=$('ol.ps');if(o)o.innerHTML=E.ps.map(passo).join('')}
 function alvoSeta(){const v=E.vivo;if(!v||!v.pos||!E.r)return null;const p=C.xy(v.pos);let s=0;const P=E.r.pts;for(let i=1;i<P.length;i++){const d=C.D(P[i-1],P[i]);if(s+d>=14||i===P.length-1){const k=Math.min(1,(14-s)/d);return C.brg(p,[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k])}s+=d}return C.brg(p,P[P.length-1])}
-function seta(){const e=$('#seta');if(!e||!E.vivo)return;const h=rumo!=null?rumo:rumoGPS,b=alvoSeta();if(h==null||b==null){e.hidden=true;return}e.hidden=false;const a=C.dif(b,h),q=Math.abs(a),l=a>0?'direita':'esquerda';
+function seta(){const e=$('#seta');if(!e||!E.vivo)return;const h=rumoAgora(),b=alvoSeta();if(h==null||b==null){e.hidden=true;return}e.hidden=false;const a=C.dif(b,h),q=Math.abs(a),l=a>0?'direita':'esquerda';
   $('svg',e).style.transform=`rotate(${a}deg)`;$('b',e).textContent=q<22?'Siga em frente':q<60?'Um pouco para a '+l:q<135?'Vire para a '+l:'É para trás. Dê meia-volta'}
 function htmlVivo(){const v=E.vivo;if(!v)return '';return `<div class="card" style="border-color:${v.s==='afastando'?'var(--al)':'var(--ok)'}"><h3>${v.esp?'Procurando você pelo GPS':v.s==='afastando'?'Você está se afastando':'Você está no caminho'}</h3>
   <div class="seta" id="seta" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L86 88 50 68 14 88z" fill="#E9B949" stroke="#F1E6CF" stroke-width="4" stroke-linejoin="round"/></svg><b></b></div>
   ${v.p?`<p>${esc(v.p.t)}</p>`:''}${v.sem?'<div class="aviso"><b>GPS sem sinal agora.</b> Continuo tentando sozinho. Vá para um lugar aberto.</div>':''}${v.pos?`<p class="nota">Precisão do GPS agora: uns ${Math.round(v.pos.acc)} m.</p>`:''}<button class="bt" data-a="para-vivo">Parar de acompanhar</button></div>`}
-function paraVivo(quieto){if(gpsPend&&!$('.cheia'))gpsPend();if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null}rumoGPS=null;if(wl){try{wl.release()}catch(e){}wl=null}const era=E.longe||E.busc;E.longe=null;E.busc=false;if(gpsPend)gpsPend();     // a bússola continua ligada: ela fica sempre na barra
+function paraVivo(quieto){if(gpsPend&&!$('.cheia'))gpsPend();if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null}rumoGPS=null;if(wl){try{wl.release()}catch(e){}wl=null}const era=E.longe||E.busc;E.longe=null;E.busc=false;if(gpsPend&&!$('.cheia'))gpsPend();     // a bússola continua ligada: ela fica sempre na barra
   if(E.vivo){E.vivo=null;if(!quieto){calc();tudo()}}else if(era&&!quieto)tudo()}
 const textoRota=()=>`Caminho para ${lug(E.alvo).name}. ${C.mintxt(E.r.m)} a pé, ${C.mtxt(E.r.m)}. `+E.ps.map((s,i)=>`Passo ${i+1}. ${s.t} ${C.mtxt(s.m)}.${s.marcos.length?' Você passa por: '+s.marcos.map(m=>m.n).join(', ')+'.':''}${s.nota?' Atenção: '+s.nota:''}`).join(' ');
 
@@ -1904,7 +1904,7 @@ const naViaLonge=q=>{const b=naVia(C.xy(q));return !!b&&b.r.d<=60&&b.v.L-b.r.s>4
 /* fora = longe das áreas de andar, ou em cima de um dos dois caminhos de fora. Perto da borda (até 150 m) ainda conta como dentro */
 const ehFora=(q,d)=>d>400||(d>LIMF&&(q.acc||0)<=50)||(d>0&&naViaLonge(q));
 function foraCalc(q){const p=C.xy(q),pr=C.xy(ROT),rot=E.fim==='rot',dr=C.D(p,pr),nv=naVia(p,E.via||null);let est=null,e=null;
-  if(nv&&nv.r.d<=60&&(E.via||dr>70)){const v=nv.v,s=nv.r.s,falta=rot?s:v.L-s;if(falta>12)est={v,falta,b:C.brg(p,emLinha(v.pts,rot?Math.max(0,s-30):Math.min(v.L,s+30)))}}
+  if(nv&&nv.r.d<=60&&(E.via||dr>70)){const v=nv.v,s=nv.r.s,falta=rot?s:v.L-s;if(falta>12)est={v,falta,b:C.brg(emLinha([nv.r.q,p],Math.max(0,nv.r.d-25)),emLinha(v.pts,rot?Math.max(0,s-30):Math.min(v.L,s+30)))}}
   const alem=nv&&(rot?nv.r.s<15:nv.v.L-nv.r.s<15);      // já passou da ponta do caminho
   if(est)e=rot?{id:'rot',n:ROT.name,d:est.falta,b:est.b}:{id:est.v.gate,n:lug(est.v.gate).name,d:est.falta+resto(est.v),b:est.b};
   else if(E.via&&nv&&!alem&&(rot||dr<=3500))e={id:'via',n:'o '+nv.v.n,d:nv.r.d,b:C.brg(p,nv.r.q)};
@@ -1917,7 +1917,7 @@ function foraCalc(q){const p=C.xy(q),pr=C.xy(ROT),rot=E.fim==='rot',dr=C.D(p,pr)
 const foraTit=L=>L.fd>400||L.est||L.rot<=70?'Você está fora do festival':'Você está fora da área do mapa';
 const chaveF=L=>L.est?'v'+L.est.v.id:'e'+L.ent.id;
 function falaFora(){const L=E.longe;if(!L||!L.ent)return '';const e=L.ent,s=L.est,rot=E.fim==='rot';
-  if(s)return 'Você está no '+s.v.n+'. Faltam '+C.mtxt(s.falta)+' até '+(rot?'a Rotatória de Pratigi':s.v.fim)+'. Siga a seta.';
+  if(s)return 'Você está no '+s.v.n+'. Faltam '+C.mtxt(s.falta)+' até '+(rot?'a Rotatória de Pratigi':s.v.fim)+'. Siga a seta como direção geral e pergunte o caminho: ninguém conferiu esse caminho no local.';
   if(!rot&&!E.via&&L.rot<=70)return 'Você está na Rotatória de Pratigi. Eu conheço dois caminhos até o festival: o da portaria e o da praia. Escolha um na tela.';
   if(e.id==='via')return 'O '+e.n.slice(2)+' está a '+C.mtxt(e.d)+', para o '+C.vento(e.b)+'. Siga a seta até lá.';
   if(rot)return 'A Rotatória de Pratigi está a '+C.mtxt(e.d)+' em linha reta, para o '+C.vento(e.b)+'. É só a direção.';
@@ -1931,8 +1931,9 @@ function foraIni(q,pre){paraVivo(true);E.de=null;calc();E.aqui=null;E.msg='';E.l
     if(E.fim==='rot'){if(L.rot<=45&&n.acc<=60)return chegouRot()}
     else if(n.acc<=80){const d=longe(n);if(d===0||(!L.est&&d<=LIMF)){paraVivo(true);E.via=null;E.de=n;calc();if(E.r&&E.ps.length)andar();else{tudo();irResultado()}return}}   // entrou na área que eu conheço: volta a guiar pelos caminhos de dentro
     if(!L.ent)return;E.longe=L;const k=chaveF(L);if(k!==ant){ant=k;fala(falaFora())}else if(L.est&&Date.now()-ultFala>120000)fala('Faltam '+C.mtxt(L.est.falta)+' pelo '+L.est.v.n+'.');
-    barra();const c=$('#longe');if(c&&Date.now()-tocT>700)c.outerHTML=cardLonge()},()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:60000})}catch(e){}}
+    barra();const c=$('#longe');if(c&&Date.now()-tocT>700)c.outerHTML=cardLonge()},e=>{if(!E.longe)return;E.longe.pos.sem=e.code===1?'neg':'sinal';if(e.code===1){semGPS(seguro?'o celular não deixou usar a localização. Aqui fora os metros e a seta não acompanham você. Libere nos Ajustes.':MSGARQ);return}const n=$('#longe .nota');if(n)n.innerHTML=notaFora(E.longe)},{enableHighAccuracy:true,maximumAge:5000,timeout:60000})}catch(e){}}
 const PRAIAM=()=>{const f=VIAS[1].pts[VIAS[1].pts.length-1];return Math.round(Math.min(...C.Z.praia.map(v=>C.D(v,f)))/10)*10};      // do fim da trilha até a ponta norte da área da praia
+const notaFora=L=>L.pos.sem==='neg'?'<b>Localização bloqueada.</b> Os metros e a seta são do último ponto conhecido e não acompanham você. Libere a localização nos Ajustes.':L.pos.sem?'<b>GPS sem sinal agora.</b> Os metros e a seta são do último ponto conhecido. Vá para um lugar aberto.':L.pos.dito?'Esta posição foi dita por você. Ainda não chegou leitura do GPS.':'Precisão do GPS agora: uns '+Math.round(L.pos.acc||0)+' m.';
 function cardLonge(){const L=E.longe,e=L.ent,s=L.est,rot=E.fim==='rot';let h,conhecido=!!s;
   if(s)h=`<p class="dep">Você está no <b>${s.v.n}</b>.</p><div class="tempo">${C.mtxt(s.falta)}</div><p class="dep">pelo caminho, até ${rot?'a Rotatória de Pratigi':s.v.fim}. Uns <span class="hr">${C.mintxt(s.falta)}</span> a pé.</p>${!rot&&s.v.id==='portaria'?'<p>Os últimos 70 m, mais ou menos, até a Portaria ficam debaixo de árvores e não aparecem nas imagens de satélite. Chegando perto, procure a entrada ou pergunte.</p>':''}${!rot&&s.v.id==='praia'?`<p>No fim da trilha, siga pela praia para o sul, com o mar à sua esquerda. São uns ${C.mtxt(PRAIAM())} até a área do festival e uns ${C.mtxt(resto(s.v))} até a Portaria Praia.</p>`:''}`;
   else if(!rot&&!E.via&&L.rot<=70){conhecido=true;h=`<p class="dep">Você está na <b>Rotatória de Pratigi</b>.</p><p>Daqui eu conheço dois caminhos até o festival. Escolha um:</p>${VIAS.map(v=>`<button class="bt p" data-a="via" data-id="${v.id}">${v.curto}<span>${v.id==='praia'?C.mtxt(v.L)+' de rua e trilha, mais uns '+C.mtxt(resto(v))+' de praia até a Portaria Praia':C.mtxt(v.L)+' de estrada de terra até a Portaria'} · ${C.mintxt(v.L+resto(v))} a pé</span></button>`).join('')}<p>Em linha reta, a entrada mais perto é a <b>${esc(e.n)}</b>, a ${C.mtxt(e.d)}, para o ${C.vento(e.b)}.</p>`}
@@ -1940,18 +1941,18 @@ function cardLonge(){const L=E.longe,e=L.ent,s=L.est,rot=E.fim==='rot';let h,con
   return `<div class="card" id="longe"><div id="resultado"><h2>${rot?'Indo para a Rotatória de Pratigi':foraTit(L)}</h2></div>${h}
   <div class="aviso"><b>Atenção:</b> ${conhecido?'esses caminhos de fora vêm do mapa aberto OpenStreetMap e de imagens de satélite de janeiro e de 19/12/2026. Ninguém conferiu no local. Use a seta como direção geral e pergunte o caminho.':'é linha reta. Eu não conheço as ruas e os rios daqui de fora. Use como direção geral e pergunte o caminho.'}</div>
   ${L.dentro!=null&&L.gate?`<p>Da ${esc(lug(L.gate).name)} até <b>${esc(lug(L.alvo).name)}</b>: <span class="hr">${C.mintxt(L.dentro)} a pé</span> · ${C.mtxt(L.dentro)}.</p>`:''}${rot?'':'<p>Quando você entrar na área do festival, eu começo a guiar sozinho.</p>'}
-  <p class="nota">Precisão do GPS agora: uns ${Math.round(L.pos.acc||0)} m.</p>
+  <p class="nota">${notaFora(L)}</p>
   ${E.via&&!rot?'<button class="bt" data-a="via" data-id="">Trocar de caminho</button>':''}<button class="bt" data-a="pick" data-p="de">Já estou lá dentro: escolher na lista</button><button class="bt" data-a="para-vivo">Parar de acompanhar</button></div>`}
 function escolheVia(id){E.via=id||null;if(E.via&&E.fim!=='rot'&&(!E.para||ENT.includes(E.para)))E.para=viaDe(E.via).gate;
   if(E.longe){E.longe=foraCalc(E.longe.pos);tudo();irResultado();fala(falaFora())}else tudo()}
 /* quer ir para a rotatória: pergunta por onde; lá dentro leva até a entrada desse caminho; lá fora segue pelo caminho */
 const totalRot=v=>v.L+resto(v);
 const cardRotEscolha=()=>`<div class="card" id="resultado"><h2>Rotatória de Pratigi</h2><p>Fica fora do festival. Por onde você quer ir?</p>${VIAS.map(v=>`<button class="bt p" data-a="rotvia" data-id="${v.id}">${v.curto}<span>${v.id==='praia'?'Sai pela Portaria Praia: uns '+C.mtxt(resto(v))+' de praia, depois '+C.mtxt(v.L)+' de trilha e rua da vila':'Sai pela Portaria: '+C.mtxt(v.L)+' de estrada de terra'} · ${C.mintxt(totalRot(v))} a pé</span></button>`).join('')}<p class="nota">Esses dois caminhos vêm do mapa aberto OpenStreetMap e de uma foto de satélite de janeiro. Ninguém conferiu no local.</p></div>`;
-const avisoRot=()=>{const v=viaDe(E.via);if(!v)return '';return `<div class="aviso"><b>Rotatória de Pratigi:</b> fica fora do festival. Primeiro eu levo você até a <b>${esc(lug(v.gate).name)}</b>. De lá ${v.id==='praia'?'são uns '+C.mtxt(resto(v))+' de praia e mais '+C.mtxt(v.L)+' de trilha e rua da vila':'são '+C.mtxt(v.L)+' de estrada de terra'} até a rotatória: uns ${C.mintxt(totalRot(v))} a pé. Lá fora a bússola aponta o caminho.</div>`};
+const avisoRot=()=>{const v=viaDe(E.via);if(!v)return '';return `<div class="aviso"><b>Rotatória de Pratigi:</b> fica fora do festival. Primeiro eu levo você até a <b>${esc(lug(v.gate).name)}</b>. De lá ${v.id==='praia'?'são uns '+C.mtxt(resto(v))+' de praia e mais '+C.mtxt(v.L)+' de trilha e rua da vila':'são '+C.mtxt(v.L)+' de estrada de terra'} até a rotatória: uns ${C.mintxt(totalRot(v))} a pé. Lá fora a bússola aponta a direção. Os caminhos de fora vêm do mapa aberto OpenStreetMap e de fotos de satélite: ninguém conferiu no local.</div>`};
 function irRot(de,v){paraVivo(true);E.aqui=null;E.msg='';E.aba='caminho';E.fim='rot';E.via=v&&viaDe(v)?v:null;E.de=de||null;
   if(!E.via){E.para=null;calc();tudo();irResultado();return}
   E.para=viaDe(E.via).gate;if(E.de&&gps(E.de)&&Date.now()-(E.de.t||0)>90000)E.de=null;
-  if(E.de===E.para){E.de=null;calc();return foraIni(Object.assign({acc:20,gps:true,t:Date.now()},POS[E.para]))}
+  if(E.de===E.para){E.de=null;calc();return foraIni(Object.assign({acc:20,gps:true,dito:true,t:Date.now()},POS[E.para]))}
   calc();tudo();irResultado();if(!E.de)autoGPS();else if(gps(E.de)&&E.r&&E.ps.length&&seguro)andar()}
 const RROT=/\b(rotatoria|rotatorio|rotula|rotaria)\b/,RVIA=/\bpel[oa]s?( caminho d[aeo]s?| lado d[aeo]s?)? (praia|areia|vila( d[oe]s? pescador(es)?)?|pescador(es)?|portaria|estrada( de terra)?|buggy|bugue)\b/g;
 function buscaRot(txt,nt){E.frase=txt;
@@ -1959,7 +1960,7 @@ function buscaRot(txt,nt){E.frase=txt;
   const sem=nt.replace(RVIA,' ').replace(new RegExp(RROT.source+'( d[eo] pratigi| d[eo] festival| d[eo] universo( paralelo| paralello)?)?','g'),' ').replace(/\s+/g,' ').trim();
   const r=sem?C.entende(sem,C.agoraBA()):{k:'vazio'},lugar=r.k==='rota'?(r.para||r.de):null;
   const daqui=/\b(to|tou|estou|esto|tamo|estamos|saindo|sai|cheguei|chegamos|desci|descemos|parado|parada)\s+(aqui\s+|la\s+)?(n[ao]|d[ao]|em)\s+(rotatoria|rotatorio|rotula|rotaria)|^(da|de|do)\s+(rotatoria|rotatorio|rotula|rotaria)|\b(rotatoria|rotatorio|rotula|rotaria)( de pratigi)?\s+(ate|para|pra|pro)\b/.test(nt);
-  if(daqui){paraVivo(true);E.fim=null;E.via=v;E.aqui=null;E.para=lugar?(lugar.id||{multi:lugar.multi}):v?viaDe(v).gate:null;E.de=null;calc();E.aba='caminho';foraIni({lat:ROT.lat,lon:ROT.lon,acc:25,gps:true,t:Date.now()});return {k:'rot',daqui:true}}
+  if(daqui){paraVivo(true);E.fim=null;E.via=v;E.aqui=null;E.para=lugar?(lugar.id||{multi:lugar.multi}):v?viaDe(v).gate:null;E.de=null;calc();E.aba='caminho';foraIni({lat:ROT.lat,lon:ROT.lon,acc:25,gps:true,dito:true,t:Date.now()});return {k:'rot',daqui:true}}
   irRot(lugar&&lugar.id?lugar.id:null,v);return {k:'rot'}}
 /* ---------- Ouvir e Falar, sempre na tela ---------- */
 function vozBt(){const e=$('#voz');if(!e)return;const h=`<button data-a="ouvirTudo" aria-pressed="${!!E.fal}">${E.fal?'Parar a voz':'Ouvir'}</button><button data-a="falar" aria-pressed="${!!E.ouv}">${E.ouv?'Ouvindo. Fale agora':'Falar'}</button>`;if(e.innerHTML!==h){e.innerHTML=h;medeBarra()}}
@@ -1971,6 +1972,7 @@ function resumoFala(){
   if(E.busc)return 'Procurando você pelo GPS. Fique a céu aberto. Quando eu achar você, começo a guiar para '+nome(E.para)+'.';
   if(E.aqui==='busca')return 'Procurando você pelo GPS. Fique a céu aberto.';
   if(E.aqui&&E.aqui.fora)return (E.aqui.fora.d>400?'Você está fora do festival, a ':'Você está fora da área do mapa, a uns ')+C.mtxt(E.aqui.fora.d)+' da área, em linha reta.';
+  if(E.fim==='rot'&&!E.para&&!E.aqui&&E.aba==='caminho')return 'Rotatória de Pratigi. Fica fora do festival. Eu conheço dois caminhos. Escolha na tela, ou toque em Falar e diga: pela portaria, ou pela praia. Ninguém conferiu esses caminhos no local.';
   if(E.para&&E.r&&E.ps.length)return textoRota()+dir;
   if(E.para&&E.r)return 'Você já está em '+lug(E.alvo).name+'.';
   if(E.para)return 'Você quer ir para '+nome(E.para)+'. Falta dizer onde você está. Toque em Falar, ou escolha na lista.';
@@ -1989,7 +1991,7 @@ function falar(){
   r.onstart=()=>{clearTimeout(recT);recT=setTimeout(()=>desiste('o celular não entendeu a fala por aqui.'),9000)};
   r.onresult=ev=>{if(rec!==r)return;const L=ev.results[ev.results.length-1],alts=[];for(let i=0;i<L.length;i++)if(L[i].transcript)alts.push(L[i].transcript.trim());fim();LS.s('recF',0);
     const boa=alts.find(a=>RROT.test(C.norm(a))||['rota','aqui','palco','artista'].includes(C.entende(a,C.agoraBA()).k))||alts[0];if(!boa)return teclado('não ouvi.'+DENOVO);
-    fechaPick();fechaG();E.frase=boa;busca(boa);setTimeout(()=>{if(!E.vivo)fala(E.msg?E.msg.replace(/<[^>]+>/g,''):resumoFala(),true)},500)};
+    fechaPick();fechaG();E.frase=boa;const t0=Date.now();busca(boa);setTimeout(()=>{if(!E.vivo&&ultFala<t0)fala(E.msg?E.msg.replace(/<[^>]+>/g,''):resumoFala(),true)},500)};
   r.onerror=ev=>{if(rec!==r)return;const e=ev.error;if(e==='aborted')return fim();if(e==='no-speech')return teclado('não ouvi nada.'+DENOVO);
     desiste(e==='network'?'sem internet o celular não entende a fala por aqui.':'o celular não liberou o microfone aqui. Para liberar, ligue o Ditado nos Ajustes do teclado.')};
   r.onend=()=>{if(rec===r)fim()};
@@ -1998,7 +2000,7 @@ const fechaG=()=>{const g=$('.grande [data-g=fecha]');if(g)g.click()};
 
 /* ---------- busca ---------- */
 function busca(txt,deOnde){
-  E.msg='';const nt=C.norm(txt);if(RROT.test(nt))return buscaRot(txt,nt);const r=C.entende(txt,C.agoraBA());
+  E.msg='';const nt=C.norm(txt);if(RROT.test(nt))return buscaRot(txt,nt);const rv=/^(?:(?:e|eu|quero|vou|vamos|ir|o|a|pelo|pela|caminho|lado|da|do|de) )*(portaria (?:da )?praia|praia|areia|vila|portaria|estrada|buggy|bugue)(?: de terra| dos pescadores)?$/.exec(nt),vv=rv&&(/praia|areia|vila/.test(rv[1])?'praia':'portaria');if(vv&&E.fim==='rot'&&!E.para){E.frase=txt;irRot(typeof E.de==='string'?E.de:null,vv);return {k:'rot'}}if(vv&&E.fim!=='rot'&&E.longe&&!E.via&&E.longe.rot<=70){E.frase=txt;escolheVia(vv);return {k:'rot'}}const r=C.entende(txt,C.agoraBA());
   if(r.k==='palco'||r.k==='artista'){E.aba='palcos';E.pal=null;E.fp=txt;
     if(r.k==='artista')E.resp=()=>`<h2>${r.sets.length?esc(r.sets[0].n):'Não achei'}</h2><ul class="li">${r.sets.map(s=>linhaSet(s,'palco')).join('')}</ul>`;
     else if(r.dia!=null&&r.t==null&&r.st){E.pal=r.st;E.dia=r.dia;E.resp=null}
@@ -2006,9 +2008,10 @@ function busca(txt,deOnde){
     tudo();irResultado();return r}
   if(r.k==='aqui'&&E.vivo){const v=E.vivo,k=v.ondeK=(v.ondeK||0)+1;v.onde=v.pos?(v.sem?'O GPS está sem sinal agora. Esta é a última posição que ele deu. ':'')+falaAqui(v.pos):'Ainda estou procurando você pelo GPS.';E.aba='caminho';E.frase=txt;tudo();irAqui();if(E.voz)fala(v.onde+' Sigo acompanhando o caminho.',true);setTimeout(()=>{if(E.vivo===v&&v.ondeK===k){v.onde='';const e=$('#aqui');if(e)e.remove()}},90000);return r}
   if(r.k==='aqui'&&E.longe&&E.longe.ent){E.aba='caminho';E.frase=txt;tudo();irResultado();fala(falaFora()+' Sigo com você.',true);return r}
+  if(r.k==='aqui'&&E.longe&&E.longe.ent){E.aba='caminho';E.frase=txt;tudo();irResultado();if(E.voz)fala(falaFora(),true);return r}
   if(r.k==='aqui'){paraVivo(true);E.aba='caminho';E.frase=txt;E.msg='';E.aqui='busca';tudo();irAqui();pegaGPS(q=>{E.de=q;E.aqui=q;E.msg='';calc();tudo();irAqui();fala(falaAqui(q))},(t,f)=>{if(f){E.aqui={fora:f};E.msg='';tudo();irAqui();fala((f.d>400?'Você está fora do festival, a ':'Você está fora da área do mapa, a uns ')+C.mtxt(f.d)+' da área.')}else{E.aqui=null;semGPS(t)}});return r}
   if(r.k==='rota'){
-    if(r.para)E.para=r.para.id||{multi:r.para.multi};E.frase=txt;paraVivo(true);E.aqui=null;E.fim=null;E.via=null;
+    if(r.para)E.para=r.para.id||{multi:r.para.multi};E.frase=txt;paraVivo(true);E.aqui=null;if(r.para||E.fim!=='rot'){E.fim=null;E.via=null}
     if(r.de&&r.de.id)E.de=r.de.id;else if(r.de&&r.de.multi){E.de=null;calc();E.aba='caminho';tudo();picker('de',(LUG.find(p=>p.multi===r.de.multi)||{}).cat);return r}
     else if(r.para)E.de=null;                 // não disse onde está: pergunta, não adivinha
     if(E.de===E.para)E.para=null;calc();if(typeof E.para==='string')lembra(E.para);if(typeof E.de==='string')lembra(E.de);E.aba='caminho';
@@ -2060,15 +2063,15 @@ document.addEventListener('submit',ev=>{ev.preventDefault();const i=$('input',ev
 document.addEventListener('input',ev=>{if(ev.target.id==='lq'){E.lq=ev.target.value;$('#ll').innerHTML=lista('lugar',E.lq,'stage')}if(ev.target.id==='frase')E.frase=ev.target.value});
 document.addEventListener('change',ev=>{if(ev.target.id==='dd'){E.dia=+ev.target.value;tudo()}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')fechaPick()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E.aba==='caminho'&&E.aqui&&E.aqui.t&&Date.now()-E.aqui.t>=120000&&!E.vivo&&!$('.cheia')&&!$('.grande')&&document.activeElement.id!=='frase'){const y=scrollY;tudo();scrollTo(0,y)}if(!document.hidden){if(E.fal)calaVoz();bus()}if(!document.hidden&&E.vivo&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});if(!document.hidden&&E.aba==='palcos'&&!E.pal&&!E.resp&&E.t==null){const y=scrollY;tudo();scrollTo(0,y)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E.aba==='caminho'&&E.aqui&&E.aqui.t&&Date.now()-E.aqui.t>=120000&&!E.vivo&&!$('.cheia')&&!$('.grande')&&document.activeElement.id!=='frase'){const y=scrollY;tudo();scrollTo(0,y)}if(!document.hidden){if(E.fal)calaVoz();bus()}if(!document.hidden&&(E.vivo||E.longe)&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});if(!document.hidden&&E.aba==='palcos'&&!E.pal&&!E.resp&&E.t==null){const y=scrollY;tudo();scrollTo(0,y)}});
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth<200||Math.abs(innerWidth-lw)<8)return;lw=innerWidth;if(E.aba==='caminho'&&E.r&&$('#mp'))$('#mp').innerHTML=mapaRota()});
 setInterval(()=>{if(E.aba==='palcos'&&!E.pal&&!E.resp&&E.t==null&&!document.hidden&&!$('.cheia')&&document.activeElement.id!=='pqr'&&!$('details[open]',$('#tela'))){const y=scrollY;tudo();scrollTo(0,y)}},60000);
 
 /* ---------- começa ---------- */
 letra();aplica();
 const app=document.createElement('div');app.innerHTML='<div id="barra"><div class="in"><button id="bus" class="off" data-a="bussola" aria-label="Bússola" aria-describedby="bust"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="#08140F" stroke="#F1E6CF" stroke-width="6"/><g id="busa"><path d="M50 12L76 80 50 63 24 80z" stroke="#F1E6CF" stroke-width="4" stroke-linejoin="round"/></g><text id="busq" x="50" y="69" text-anchor="middle" font-size="54" font-weight="800" fill="#F1E6CF">?</text></svg></button><div class="tx"><div id="bart" role="status"></div><div id="bust"></div></div></div></div><div id="app"><main id="tela"></main></div><div id="pe"><div id="voz"></div><nav id="abas" aria-label="Partes do guia"></nav></div>';
-const fixo=$('#fixo');while(app.firstChild)document.body.insertBefore(app.firstChild,fixo);tudo();fixo.remove();bussola();medeBarra();if(window.ResizeObserver){const ro=new ResizeObserver(medeBarra);ro.observe($('#barra'));ro.observe($('#pe'))}setInterval(bus,2000);document.addEventListener('touchend',destrava,{passive:true});
-if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const i=document.createElement('link');i.rel='apple-touch-icon';i.href='icon-180.png';document.head.appendChild(i);if('serviceWorker' in navigator){const tinha=!!navigator.serviceWorker.controller;let ja=false;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{const a=document.activeElement;if(tinha&&!ja&&!E.vivo&&!$('.cheia')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)){ja=true;location.reload()}})}}
+const fixo=$('#fixo');while(app.firstChild)document.body.insertBefore(app.firstChild,fixo);tudo();fixo.remove();bussola();medeBarra();if(window.ResizeObserver){const ro=new ResizeObserver(medeBarra);ro.observe($('#barra'));ro.observe($('#pe'))}setInterval(()=>{bus();seta()},2000);document.addEventListener('touchend',destrava,{passive:true});
+if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const i=document.createElement('link');i.rel='apple-touch-icon';i.href='icon-180.png';document.head.appendChild(i);if('serviceWorker' in navigator){const tinha=!!navigator.serviceWorker.controller;let ja=false;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{const a=document.activeElement;if(tinha&&!ja&&!E.vivo&&!E.longe&&!E.busc&&E.aqui!=='busca'&&!rec&&!$('.grande')&&!$('.cheia')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)){ja=true;location.reload()}})}}
 window.GUIA={E,busca,C,tudo,calc,arquivo,A,passoVivo,lug,textoRota,bus,busTxt,resumoFala,foraIni,autoGPS,irRot,foraCalc,ROT,VIAS,rumo(h){rumo=h;rumoT=h==null?0:Date.now();bus();seta()},bussolaEst:()=>busEst};
 })();
 
